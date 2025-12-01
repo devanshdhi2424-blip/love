@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Love</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9ecb, #ff6fb0);
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #playScreen {
+        text-align: center;
+        z-index: 10;
+    }
+
+    .play-btn {
+        padding: 20px 60px;
+        font-size: 30px;
+        background: #fff0f6;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 0 25px rgba(255, 0, 120, 0.5);
+        transition: 0.3s;
+        color: #ff3d8e;
+        font-weight: bold;
+    }
+
+    .play-btn:hover {
+        transform: scale(1.1);
+        background: #ffe3f2;
+    }
+
+    #lyricsContainer {
+        display: none;
+        width: 100%;
+        height: 100vh;
+        overflow-y: hidden;
+        position: relative;
+        text-align: center;
+    }
+
+    #lyrics {
+        font-size: 34px;
+        color: white;
+        font-weight: bold;
+        line-height: 1.6;
+        position: absolute;
+        width: 100%;
+        top: 100vh;
+        animation: scrollUp 22s linear forwards;
+        white-space: pre-line;
+        text-shadow: 0px 0px 10px rgba(255,255,255,0.9);
+    }
+
+    @keyframes scrollUp {
+        from { top: 100vh; }
+        to { top: -200vh; }
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        filter: drop-shadow(0 0 6px white);
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(100vh); opacity: 1; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="edits.mp3" playsinline preload="auto"></audio></audio>
+
+<div id="playScreen">
+    <button class="play-btn" onclick="startLove()">💗 Play 💗</button>
+</div>
+
+<div id="lyricsContainer">
+    <div id="lyrics">
+Jaayegi Tu Jahan
+Aaunga Main Wahan
+Meri Banegi Tu
+Aana Tujhe Yahaan
+    </div>
+</div>
+
+<script>
+function startLove() {
+    document.getElementById("bgMusic").play().catch(()=>{alert('Your browser blocked the audio. Please tap the screen once and press Play again.');});
+    document.getElementById("playScreen").style.display = "none";
+    document.getElementById("lyricsContainer").style.display = "block";
+    createHearts();
+}
+
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 40) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 350);
+}
+</script>
+
+</body>
+</html>
